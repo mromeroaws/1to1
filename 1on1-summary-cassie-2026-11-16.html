@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1:1 Meeting Summary — November 16, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --squid:#003767;      /* AWS navy (aws.org logo) */
+    --squid-2:#001527;    /* AWS deep navy (aws.org footer) */
+    --blue:#0A5FA8;       /* AWS mid blue */
+    --blue-soft:#E8F0F8;
+    --orange:#F58220;     /* welding spark orange */
+    --orange-soft:#FEF0E4;
+    --grey:#5B6770;
+    --grey-line:#D9DEE3;
+    --grey-bg:#F3F5F7;
+    --white:#FFFFFF;
+    --ink:#0F1E2E;
+    --ok:#1D8102;
+    --alert:#C0290B;
+    box-sizing:border-box;
+    padding-top:env(safe-area-inset-top,0px);
+    padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  *,*::before,*::after{box-sizing:inherit}
+  body{margin:0;background:var(--grey-bg);color:var(--ink);
+    font-family:"Figtree","Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.55}
+  a{color:var(--blue)}
+  button,input,select{font:inherit}
+  :focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+
+  header{background:var(--squid);color:var(--white);padding:40px 24px 0}
+  .wrap{max-width:960px;margin:0 auto}
+  .meta{display:flex;flex-wrap:wrap;gap:12px 28px;color:#B7C6D6;font-size:.9rem;margin-bottom:10px}
+  .meta input{background:transparent;border:0;border-bottom:1px dashed #5E7FA3;color:var(--white);padding:2px 0;width:170px}
+  .meta .role{color:var(--white);font-weight:600}
+  h1{font-size:clamp(1.9rem,4.5vw,2.8rem);line-height:1.1;margin:0 0 6px;font-weight:800;letter-spacing:-.01em}
+  .swoosh{display:block;width:220px;height:22px;margin:0 0 22px}
+  .lede{max-width:62ch;color:#DCE5EE;margin:0 0 28px}
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;padding-bottom:22px}
+  .btn{border:0;border-radius:4px;padding:10px 16px;font-weight:700;cursor:pointer}
+  .btn-primary{background:var(--orange);color:var(--squid)}
+  .btn-primary:hover{background:#D96A0B;color:var(--white)}
+  .btn-ghost{background:transparent;color:var(--white);box-shadow:inset 0 0 0 1px #5E7FA3}
+  .btn-ghost:hover{box-shadow:inset 0 0 0 1px var(--white)}
+
+  .decisions{background:var(--squid-2);color:var(--white);padding:18px 24px}
+  .decisions h2{font-size:1rem;margin:0 0 10px;color:var(--orange)}
+  .decisions ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .decisions li{border-left:3px solid var(--orange);padding:2px 0 2px 12px;font-size:.95rem}
+
+  main{padding:28px 24px 60px}
+  details{background:var(--white);border:1px solid var(--grey-line);border-radius:6px;margin-bottom:14px}
+  details[open]{border-color:#AAB7B8}
+  summary{list-style:none;cursor:pointer;padding:18px 20px;display:flex;align-items:center;gap:14px}
+  summary::-webkit-details-marker{display:none}
+  summary h2{font-size:1.2rem;margin:0;flex:1}
+  .num{width:26px;height:26px;border-radius:50%;background:var(--blue-soft);color:var(--squid);
+    font-size:.82rem;font-weight:700;display:grid;place-items:center;flex:none}
+  .tag{font-size:.78rem;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+  .tag-high{background:var(--orange-soft);color:#8A4B00}
+  .tag-med{background:var(--blue-soft);color:#00507F}
+  .tag-info{background:var(--grey-bg);color:var(--grey)}
+  .chev{width:12px;height:12px;border-right:2px solid var(--grey);border-bottom:2px solid var(--grey);transform:rotate(45deg);transition:transform .2s}
+  details[open] .chev{transform:rotate(225deg)}
+  .body{padding:0 20px 22px;max-width:78ch}
+  .body p{margin:.4em 0 .9em}
+  .body ul{margin:.3em 0 1em;padding-left:1.2em}
+  .body li{margin-bottom:.35em}
+  h3{font-size:1rem;margin:1.4em 0 .3em;color:var(--squid)}
+  .goal{border-left:4px solid var(--blue);background:var(--blue-soft);padding:10px 14px;border-radius:0 4px 4px 0;margin:12px 0}
+  .goal b{color:var(--squid)}
+  .callout{border-left:4px solid var(--orange);background:var(--orange-soft);padding:10px 14px;border-radius:0 4px 4px 0;margin:12px 0}
+  .flag{border-left:4px solid var(--alert);background:#FBECE8;padding:10px 14px;border-radius:0 4px 4px 0;margin:12px 0}
+  .flag b{color:var(--alert)}
+
+  .links{list-style:none;padding:0;margin:14px 0 4px;display:grid;gap:8px}
+  .links a{display:flex;gap:10px;align-items:center;padding:10px 14px;background:var(--grey-bg);
+    border-radius:4px;text-decoration:none;color:var(--squid);font-weight:600;border-left:3px solid var(--orange)}
+  .links a:hover{background:var(--blue-soft)}
+  .links .kind{font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--white);
+    background:var(--squid);padding:3px 7px;border-radius:3px;flex:none}
+
+  .figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--grey-line);
+    border:1px solid var(--grey-line);border-radius:4px;overflow:hidden;margin:6px 0 16px}
+  .fig{background:var(--white);padding:12px 14px}
+  .fig b{display:block;font-size:1.3rem;color:var(--squid)}
+  .fig span{font-size:.85rem;color:var(--grey)}
+
+  .config{background:var(--blue-soft);border-radius:6px;padding:16px 18px;margin:14px 0}
+  .config fieldset{border:0;padding:0;margin:0 0 14px}
+  .config legend{font-weight:600;font-size:.92rem;padding:0 0 6px}
+  .seg{display:flex;flex-wrap:wrap;gap:8px}
+  .seg label{display:flex;gap:7px;align-items:center;background:var(--white);border:1px solid #AAB7B8;
+    border-radius:4px;padding:8px 12px;cursor:pointer;font-size:.93rem}
+  .seg label:has(input:checked){border-color:var(--orange);box-shadow:inset 0 0 0 1px var(--orange);background:var(--orange-soft)}
+  .seg input{accent-color:var(--orange)}
+  .out{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:1px;background:var(--grey-line);
+    border:1px solid var(--grey-line);border-radius:4px;overflow:hidden;margin-top:6px}
+  .out div{background:var(--white);padding:11px 13px}
+  .out b{display:block;font-size:1.22rem;color:var(--squid)}
+  .out span{font-size:.82rem;color:var(--grey)}
+  .optname{margin-top:12px;font-size:.95rem}
+  .optname strong{color:var(--squid)}
+  .note{font-size:.85rem;color:var(--grey)}
+
+  .progress{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+  .bar{flex:1;height:10px;background:var(--grey-bg);border-radius:5px;position:relative;overflow:hidden}
+  .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--ok);border-radius:5px;transition:width .2s}
+  .tasks{list-style:none;margin:0;padding:0}
+  .tasks li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--grey-bg)}
+  .tasks input{margin-top:5px;width:18px;height:18px;accent-color:var(--blue);flex:none}
+  .tasks .owner{margin-left:auto;font-size:.82rem;color:var(--grey);white-space:nowrap;padding-left:10px}
+  .tasks li.done span.t{color:var(--grey);text-decoration:line-through}
+
+  table{border-collapse:collapse;width:100%;font-size:.92rem}
+  .tbl{overflow-x:auto;margin:8px 0 4px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--grey-line);vertical-align:top}
+  th{background:var(--squid);color:var(--white);font-weight:600}
+  tbody tr:nth-child(even){background:var(--grey-bg)}
+  td.yes{color:var(--ok);font-weight:600}
+  td.no{color:var(--grey)}
+
+  footer{text-align:center;color:var(--grey);font-size:.85rem;padding:0 24px 30px}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--squid);
+    color:var(--white);padding:10px 18px;border-radius:4px;opacity:0;transition:.25s;pointer-events:none}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  @media (max-width:600px){.tasks .owner{display:none}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  @media print{
+    .toolbar,.toast{display:none!important}
+    body{background:var(--white)}
+    details{break-inside:avoid}
+    details:not([open]) .body{display:block}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="meta">
+      <span>Date: <input id="mDate" type="text" value="November 16, 2026" aria-label="Meeting date"></span>
+      <span>With: <input id="mWith" type="text" value="Cassie Burrell" aria-label="Meeting with"> <span class="role">VP, Marketing, Communications &amp; Strategy</span></span>
+      <span>Next 1:1: <input id="mNext" type="text" value="November 23, 2026" aria-label="Next meeting"></span>
+    </div>
+    <h1>1:1 Meeting Summary</h1>
+    <svg class="swoosh" viewBox="0 0 220 22" aria-hidden="true"><rect x="0" y="8" width="96" height="6" rx="3" fill="#F58220"/></svg>
+    <p class="lede">Consent Mode next steps, the Coveo Search Agent pricing decision, and what we avoid if we skip Coveo generative answering and go to SitecoreAI with Sitecore Search in 2028 instead.</p>
+    <div class="toolbar">
+      <button class="btn btn-primary" id="copyBtn">Copy as email</button>
+      <button class="btn btn-ghost" id="toggleAll">Expand all</button>
+      <button class="btn btn-ghost" onclick="window.print()">Print or save PDF</button>
+    </div>
+  </div>
+</header>
+
+<section class="decisions" aria-labelledby="decH">
+  <div class="wrap">
+    <h2 id="decH">Decisions needed from you</h2>
+    <ul>
+      <li>Confirm who signs off on the regional consent requirements, AWS Legal or our compliance provider</li>
+      <li>Choose the generative capacity tier: 100,000 or 200,000 GQPM</li>
+      <li>Choose the delivery model, with or without the $11,000 Coveo Customer-Led review</li>
+      <li>Decide who owns Coveo platform configuration, since neither proposal covers it today</li>
+      <li>Decide whether to defer generative answering to SitecoreAI with Sitecore Search in 2028</li>
+    </ul>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <details open>
+    <summary><span class="num">1</span><h2>Consent Mode</h2><span class="tag tag-high">Needs Legal</span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="body">
+      <p>After reviewing OuterBox's and HubSpot's recommendations on Consent Mode, the main recommendation is to implement region-specific consent settings, using opt-in where legally required and opt-out where permitted, while ensuring GA4 and other tracking tags follow the applicable consent requirements.</p>
+      <h3>Next steps</h3>
+      <ul>
+        <li>Confirm with AWS Legal or our compliance provider the requirements for each region, the appropriate default consent settings, and the cookie banner language.</li>
+        <li>Anticipate changes in reported sessions and establish a new baseline for reporting.</li>
+        <li>Perficient is waiting for confirmation of the legal requirements before providing its final recommendation, but plans to share its perspective next week, since consent requirements and implementation approaches vary by organization.</li>
+      </ul>
+      <div class="callout">The legal confirmation is the gating item. Everything else, including Perficient's final recommendation, waits on it.</div>
+      <ul class="links">
+        <li><a href="https://mromeroaws.github.io/consent-mode/consent%20mode%20plan" target="_blank" rel="noopener"><span class="kind">Doc</span>aws.org Consent Mode Plan — recommendations, plan and next steps</a></li>
+      </ul>
+    </div>
+  </details>
+
+  <details open>
+    <summary><span class="num">2</span><h2>Coveo Search Agent — pricing and next steps</h2><span class="tag tag-high">Decision</span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="body">
+
+      <h3>Enterprise + CRGA at 200,000 GQPM</h3>
+      <div class="figures">
+        <div class="fig"><b>$90,807</b><span>Generative answering fee, per year</span></div>
+        <div class="fig"><b>$125,655</b><span>Total annual license, including the existing $34,848 Coveo for Websites subscription</span></div>
+        <div class="fig"><b>200,000</b><span>Generative queries per month (2.4M a year), about $0.038 per generative query</span></div>
+        <div class="fig"><b>Feb 14, 2029</b><span>Co-termed to</span></div>
+      </div>
+      <p>Doubling capacity from 100,000 costs <strong>$20,759 more per year (+29.6%)</strong>. That is a better unit rate but <strong>$62,277 in additional commitment across three years</strong> for volume we have no baseline to justify. Full coverage at 200,000 GQPM would only be consumed if generative answering were extended to all thirteen interfaces, which is explicitly out of scope in the current implementation phase.</p>
+      <p>For context, we currently run <strong>213K QPM</strong> on the website.</p>
+
+      <h3>Coveo fee options as quoted</h3>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Option</th><th>Coveo for Websites</th><th>Generative answering (CRGA)</th><th>Total annual fees</th></tr></thead>
+          <tbody>
+            <tr><td>Current — no generative answering</td><td>$34,848</td><td class="no">—</td><td>$34,848</td></tr>
+            <tr><td>100,000 generative queries per month</td><td>$34,848</td><td>$70,048</td><td>$104,896</td></tr>
+            <tr><td>200,000 generative queries per month</td><td>$34,848</td><td>$90,807</td><td>$125,655</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">The generative fee is incremental. The $34,848 Coveo for Websites subscription continues in every scenario until the term ends on February 14, 2029, so only the CRGA column is new money.</p>
+
+      <h3>What the choice costs</h3>
+      <div class="config">
+        <fieldset>
+          <legend>Generative capacity</legend>
+          <div class="seg">
+            <label><input type="radio" name="cap" value="100" checked> 100,000 GQPM</label>
+            <label><input type="radio" name="cap" value="200"> 200,000 GQPM</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Delivery model</legend>
+          <div class="seg">
+            <label><input type="radio" name="impl" value="both" checked> Perficient + Coveo Customer-Led review</label>
+            <label><input type="radio" name="impl" value="perf"> Perficient Full-Service only</label>
+          </div>
+        </fieldset>
+        <label class="seg" style="display:inline-flex"><input type="checkbox" id="hyper"> Add the optional third hypercare week (~$4,000)</label>
+        <div class="out" id="out"></div>
+        <p class="optname" id="optName"></p>
+      </div>
+
+      <div class="tbl">
+        <table>
+          <caption class="note" style="text-align:left;padding:4px 0">All four combinations, as quoted. Three-year license total is stated as three annual periods for comparability.</caption>
+          <thead><tr><th>Option</th><th>Capacity</th><th>Annual license</th><th>Implementation</th><th>First-year total</th><th>3-year license</th></tr></thead>
+          <tbody>
+            <tr><td>Status quo</td><td>Pro, no CRGA</td><td>$34,848</td><td>None — site stays on Hive, no generative answering</td><td>$34,848</td><td>$104,544</td></tr>
+            <tr><td>A</td><td>100K</td><td>$104,896</td><td>$78,224 — Perficient + Coveo Customer-Led</td><td>$183,120</td><td>$314,688</td></tr>
+            <tr><td>B</td><td>200K</td><td>$125,655</td><td>$67,224 — Perficient only</td><td>$192,879</td><td>$376,965</td></tr>
+            <tr><td>C</td><td>100K</td><td>$104,896</td><td>$67,224 — Perficient only</td><td>$172,120</td><td>$314,688</td></tr>
+            <tr><td>D</td><td>200K</td><td>$125,655</td><td>$78,224 — Perficient + Coveo Customer-Led</td><td>$203,879</td><td>$376,965</td></tr>
+            <tr><td>Coveo-Led</td><td>100K</td><td>$104,896</td><td>~$35,000 — but capped at 2 of 13 interfaces</td><td>$139,896</td><td>$314,688</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Both CRGA options are co-termed to February 14, 2029, so the actual committed term will be shorter than three full years depending on the execution date, and the invoiced amount should be pro-rated. Confirm the pro-ration method with Coveo before signature.</p>
+
+      <div class="callout">The $11,000 Coveo Customer-Led fee is the cheapest risk control available: 14% of the Perficient number, roughly 10% of one year's license, and it buys vendor-side review of exactly the layer Perficient excludes, plus a pre-go-live implementation review before we expose generated answers to members.</div>
+      <p>The ~$35,000 Coveo-Led option is not a substitute for Perficient. Its two-interface ceiling and 40-hour UI integration cap are sized for a greenfield deployment, not a 13-interface migration off a deprecated framework. Choosing it would leave eleven interfaces on Hive.</p>
+      <p>Perficient's estimate is planning-grade and time-and-materials, not a fixed-fee commitment. The 1,030-hour figure assumes AI-accelerated delivery on a continuously staffed pod, AWS-staffed UAT, timely Sitecore and analytics access, and strict parity theming with no new design system. Any of those slipping moves the number.</p>
+
+      <h3>What Enterprise adds over Pro</h3>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Feature / limit</th><th>Pro (current)</th><th>Enterprise (proposed)</th></tr></thead>
+          <tbody>
+            <tr><td>Query pipelines</td><td>10</td><td>100</td></tr>
+            <tr><td>Machine learning models</td><td>10</td><td>50</td></tr>
+            <tr><td>ML data period</td><td>3 months</td><td>6 months</td></tr>
+            <tr><td>Reports</td><td>10</td><td>100</td></tr>
+            <tr><td>Content Recommendations</td><td class="no">Not available</td><td class="yes">Included</td></tr>
+            <tr><td>Smart Snippets</td><td class="no">Not available</td><td class="yes">Included</td></tr>
+            <tr><td>CRGA / Passage Retrieval API</td><td class="no">Not available</td><td class="yes">Available for purchase</td></tr>
+            <tr><td>Content connectors</td><td>3 connectors</td><td class="yes">Unlimited</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The unlimited-connector entitlement is a material secondary benefit. Our current Order caps us at three connectors chosen from Coveo's list. Enterprise removes that ceiling, which matters if we later index sources beyond the current Sitecore and web/sitemap footprint.</p>
+
+      <h3>Technical considerations</h3>
+      <ul>
+        <li><strong>Enterprise is mandatory, not optional.</strong> There is no path to generative answering on Pro. The edition upgrade and the CRGA add-on are a single commercial decision.</li>
+        <li><strong>Terminology must be reconciled.</strong> The Perficient proposal uses "Search Agent," "Conversational Search," and "generated answers" somewhat interchangeably; the Coveo quote is specifically for Relevance Generative Answering. These are related but distinct products with different configuration surfaces and different analytics events. Scope cannot be locked until the parties agree on which product is being wired up.</li>
+        <li><strong>Platform configuration is unowned.</strong> Perficient explicitly excludes all Coveo platform work — index, pipelines, ML models, Search Agent configuration, and model tuning. Coveo's Customer-Led package reviews and guides that work but does not perform it. Unless we take it in-house or buy the Coveo-Led package, no party is contractually responsible for configuring the generative model.</li>
+        <li><strong>The Codes &amp; Standards PDF corpus carries answer-quality risk.</strong> Standards documents chunk poorly: clause numbering, tables, and figure references fragment across chunk boundaries, and a generative answer that misattributes a clause to the wrong standard edition is a liability concern, not just a relevance problem. Chunk relevancy thresholds and the Chunk Inspector need to be part of design, not post-launch tuning.</li>
+        <li><strong>Indexable-item headroom needs verification.</strong> The current Order entitles 200,000 indexable items. Generative answering does not itself change that ceiling, but any expansion of the indexed corpus to improve answer coverage draws against it. Confirm current utilization before committing.</li>
+        <li><strong>Answer quality does not self-certify.</strong> A golden-question set, 50 to 100 representative queries with expected sources, should be built during Discovery and used as the go/no-go gate at UAT. Neither proposal currently assigns ownership of this.</li>
+      </ul>
+
+      <div class="flag">
+        <p><b>Correct before award:</b> the Perficient proposal states that Search Agent and Conversational Search licensing is "already implemented and owned by AWS" and that "no licensing procurement is required." That is not accurate. Our signed Order is Pro-edition with no generative entitlement. The Coveo purchase must be executed first, or the front-end work will land against an unlicensed back end.</p>
+        <p style="margin-bottom:0"><b>Document defect to raise with Coveo:</b> the Delivery Assurance slide in the CRGA proposal says Coveo's Expert Services team will "provide guidance to Deloitte on the implementation." Our implementation partner is Perficient. This looks like boilerplate carried over from another deal and should be corrected before the order is executed.</p>
+      </div>
+    </div>
+  </details>
+
+  <details open>
+    <summary><span class="num">3</span><h2>Alternative: SitecoreAI with Sitecore Search in 2028</h2><span class="tag tag-med">Scenario</span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="body">
+      <p>If we migrate to SitecoreAI in 2028 and use Sitecore Search, and do not proceed with Coveo generative answering, the Coveo spend we avoid is the incremental generative license plus the one-time front-end implementation. The existing $34,848 Coveo for Websites subscription continues either way until the term ends on February 14, 2029.</p>
+
+      <div class="figures">
+        <div class="fig"><b>$984,000</b><span>SitecoreAI total in 2028</span></div>
+        <div class="fig"><b>$500,000</b><span>SitecoreAI license</span></div>
+        <div class="fig"><b>$484,000</b><span>Implementation</span></div>
+      </div>
+
+      <h3>What we avoid by not proceeding with Coveo</h3>
+      <p class="note">These figures follow the capacity and delivery model selected in the Coveo section, so both sections always describe the same decision.</p>
+      <div class="config">
+        <div class="out" id="avoid"></div>
+        <p class="optname" id="avoidName"></p>
+        <div class="out" id="netOut" style="margin-top:14px"></div>
+      </div>
+
+      <div class="callout">This is a reallocation, not a saving. The Coveo spend avoided through February 2029 is roughly a quarter of the SitecoreAI commitment, and SitecoreAI buys a platform migration rather than generative answering alone. Presented as a cost-reduction case it will not survive scrutiny; presented as deferring one capability into a larger platform decision, it holds.</div>
+
+      <h3>What the deferral costs us</h3>
+      <ul>
+        <li><strong>Thirteen interfaces stay on Hive until 2028.</strong> The Perficient front-end work was doing double duty: enabling generative answering and moving us off the deprecated JS Search Framework. Skipping it leaves all thirteen interfaces on a framework Coveo has placed in maintenance mode for roughly two more years.</li>
+        <li><strong>Sitecore Search has not reached generative-answer parity with Coveo.</strong> Our own licensing review lists this as an open watch item. Deferring to Sitecore Search defers the capability; it does not deliver it sooner or guarantee it arrives.</li>
+        <li><strong>Different budget years.</strong> The avoided Coveo spend is spread across 2027 and 2028. The $984,000 lands in 2028 as a single commitment.</li>
+        <li><strong>Coveo value already invested.</strong> Dropping Coveo after February 2029 removes the $34,848 base subscription too, but only if Sitecore Search can absorb the current indexing and component footprint.</li>
+      </ul>
+
+      <div class="flag">
+        <p style="margin-bottom:0"><b>Reconcile before either number goes into a budget:</b> the licensing review prices Coveo Gen AI at about $99,360 a year plus a $75,875 implementation. Today's Coveo proposal prices it at $90,807 a year (total license $125,655) with implementation of $67,224 or $78,224. These are different quote versions of the same thing, and the gap needs to be resolved before the figures are presented together.</p>
+      </div>
+
+      <ul class="links">
+        <li><a href="https://claude.ai/chat/0363d92c-6263-4a2f-beda-80359c3e1a25?artifact=dea1c612-99af-4528-94f2-771d3d2b76b2" target="_blank" rel="noopener"><span class="kind">Doc</span>aws.org Sitecore Licensing 2026–2031 — options, roadmap and architecture</a></li>
+      </ul>
+    </div>
+  </details>
+
+  <details open>
+    <summary><h2>Next steps</h2><span class="tag tag-info" id="taskCount"></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="body">
+      <div class="progress"><div class="bar"><i id="taskBar"></i></div></div>
+      <ul class="tasks" id="tasks">
+        <li><input type="checkbox" id="c1"><label for="c1"><span class="t">Send the Consent Mode plan to AWS Legal or compliance for regional requirements, defaults and banner language</span></label><span class="owner">Me</span></li>
+        <li><input type="checkbox" id="c2"><label for="c2"><span class="t">Set a new reporting baseline for sessions after Consent Mode changes</span></label><span class="owner">Me</span></li>
+        <li><input type="checkbox" id="c3"><label for="c3"><span class="t">Collect Perficient's perspective on Consent Mode this week</span></label><span class="owner">Me</span></li>
+        <li><input type="checkbox" id="k1"><label for="k1"><span class="t">Decide the capacity tier and delivery model, and whether to buy the $11,000 Coveo Customer-Led review</span></label><span class="owner">VP</span></li>
+        <li><input type="checkbox" id="k2"><label for="k2"><span class="t">Have Perficient correct the assumption that generative licensing is already owned by AWS</span></label><span class="owner">Me</span></li>
+        <li><input type="checkbox" id="k3"><label for="k3"><span class="t">Ask Coveo to correct the "guidance to Deloitte" language before the order is executed</span></label><span class="owner">Me</span></li>
+        <li><input type="checkbox" id="k4"><label for="k4"><span class="t">Get Perficient and Coveo to agree on which product is being implemented: Search Agent, Conversational Search or CRGA</span></label><span class="owner">Me</span></li>
+        <li><input type="checkbox" id="k5"><label for="k5"><span class="t">Assign ownership of Coveo platform configuration: in-house, Perficient change order, or the Coveo-Led package</span></label><span class="owner">Me + VP</span></li>
+        <li><input type="checkbox" id="k6"><label for="k6"><span class="t">Assign ownership of the generatedAnswer event family and any custom analytics dimensions</span></label><span class="owner">Me</span></li>
+        <li><input type="checkbox" id="k7"><label for="k7"><span class="t">Confirm current indexable-item utilization against the 200,000 entitlement</span></label><span class="owner">Me</span></li>
+        <li><input type="checkbox" id="k8"><label for="k8"><span class="t">Build the golden-question set during Discovery and make it the UAT go/no-go gate</span></label><span class="owner">Me</span></li>
+        <li><input type="checkbox" id="s1"><label for="s1"><span class="t">Decide whether generative answering waits for SitecoreAI with Sitecore Search in 2028</span></label><span class="owner">VP</span></li>
+        <li><input type="checkbox" id="s2"><label for="s2"><span class="t">Reconcile the two Coveo quote versions before any figure goes into the 2027 budget</span></label><span class="owner">Me</span></li>
+        <li><input type="checkbox" id="s3"><label for="s3"><span class="t">Price what it costs to stay on Hive until 2028 if the Coveo front-end work is deferred</span></label><span class="owner">Me</span></li>
+        <li><input type="checkbox" id="k9"><label for="k9"><span class="t">Confirm the co-term pro-ration method with Coveo before signature</span></label><span class="owner">Me</span></li>
+      </ul>
+    </div>
+  </details>
+
+</main>
+
+<footer>Prepared for our 1:1. Reply with any corrections before our next session.</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  const usd = n => n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+
+  // Next 1:1 follows the Monday after the meeting date
+  const mDate = document.getElementById('mDate'), mNext = document.getElementById('mNext');
+  mDate.addEventListener('change', () => {
+    const d = new Date(mDate.value);
+    if (isNaN(d)) return;
+    d.setDate(d.getDate() + (((8 - d.getDay()) % 7) || 7));
+    mNext.value = d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  });
+
+  // Coveo option picker — every figure below is as quoted
+  const CAP  = { '100': {fee:70048, license:104896, yr3:314688, queries:1200000},
+                 '200': {fee:90807, license:125655, yr3:376965, queries:2400000} };
+  const IMPL = { both: {cost:78224, label:'Perficient + Coveo Customer-Led'},
+                 perf: {cost:67224, label:'Perficient Full-Service only'} };
+  const OPTION = { '100|both':'A', '200|perf':'B', '100|perf':'C', '200|both':'D' };
+
+  const hyper = document.getElementById('hyper');
+  function pick(name){ return document.querySelector(`input[name="${name}"]:checked`).value; }
+  function quote(){
+    const c = pick('cap'), i = pick('impl');
+    const cap = CAP[c], impl = IMPL[i];
+    const extra = hyper.checked ? 4000 : 0;
+    const firstYear = cap.license + impl.cost + extra;
+    document.getElementById('out').innerHTML = `
+      <div><b>${usd(cap.fee)}</b><span>Generative fee per year</span></div>
+      <div><b>${usd(cap.license)}</b><span>Total annual license</span></div>
+      <div><b>${usd(impl.cost + extra)}</b><span>Implementation, one time</span></div>
+      <div><b>${usd(firstYear)}</b><span>First-year total</span></div>
+      <div><b>${usd(cap.yr3)}</b><span>Three-year license</span></div>
+      <div><b>$${(cap.fee/cap.queries).toFixed(3)}</b><span>Per generative query</span></div>`;
+    document.getElementById('optName').innerHTML =
+      `This is <strong>Option ${OPTION[c+'|'+i]}</strong> — ${c},000 GQPM with ${impl.label}` +
+      (extra ? ', plus the third hypercare week' : '') + '.';
+  }
+  // SitecoreAI 2028 scenario, driven by the same picker
+  const AI = { total:984000, license:500000, impl:484000 };
+  const TERM_END = new Date('2029-02-14T00:00:00');
+  function termYears(){
+    let start = new Date(mDate.value);
+    if (isNaN(start)) start = new Date('2026-11-16T00:00:00');
+    const yrs = (TERM_END - start) / (365.25*24*3600*1000);
+    return Math.max(0, yrs);
+  }
+  function scenario(){
+    const cap = CAP[pick('cap')], impl = IMPL[pick('impl')];
+    const extra = hyper.checked ? 4000 : 0;
+    const oneTime = impl.cost + extra;
+    const yrs = termYears();
+    const yearOne = cap.fee + oneTime;
+    const throughTerm = cap.fee * yrs + oneTime;
+    const net = AI.total - throughTerm;
+    document.getElementById('avoid').innerHTML = `
+      <div><b>${usd(yearOne)}</b><span>Avoided in year one — generative license plus implementation</span></div>
+      <div><b>${usd(cap.fee)}</b><span>Avoided each year after that</span></div>
+      <div><b>${usd(throughTerm)}</b><span>Avoided in total through Feb 14, 2029 (${yrs.toFixed(2)} years)</span></div>`;
+    document.getElementById('avoidName').innerHTML =
+      `Measured against <strong>Option ${OPTION[pick('cap')+'|'+pick('impl')]}</strong>. ` +
+      `The existing ${usd(34848)} Coveo for Websites subscription continues either way until the term ends.`;
+    document.getElementById('netOut').innerHTML = `
+      <div><b>${usd(AI.total)}</b><span>SitecoreAI in 2028</span></div>
+      <div><b>−${usd(throughTerm)}</b><span>Coveo spend avoided</span></div>
+      <div><b>${usd(net)}</b><span>Net additional commitment</span></div>`;
+  }
+  document.querySelectorAll('input[name="cap"],input[name="impl"]').forEach(r => r.addEventListener('change', () => { quote(); scenario(); }));
+  hyper.addEventListener('change', () => { quote(); scenario(); });
+  mDate.addEventListener('change', scenario);
+  quote(); scenario();
+
+  // Next steps progress
+  const boxes = [...document.querySelectorAll('#tasks input')];
+  function progress(){
+    const done = boxes.filter(b => b.checked).length;
+    boxes.forEach(b => b.closest('li').classList.toggle('done', b.checked));
+    document.getElementById('taskCount').textContent = `${done} of ${boxes.length} done`;
+    document.getElementById('taskBar').style.width = (done/boxes.length*100) + '%';
+  }
+  boxes.forEach(b => b.addEventListener('change', progress)); progress();
+
+  // Expand / collapse all
+  const toggle = document.getElementById('toggleAll');
+  toggle.onclick = () => {
+    const all = [...document.querySelectorAll('details')];
+    const open = all.some(d => !d.open);
+    all.forEach(d => d.open = open);
+    toggle.textContent = open ? 'Collapse all' : 'Expand all';
+  };
+
+  // Copy as email
+  function toast(msg){ const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2200); }
+  document.getElementById('copyBtn').onclick = async () => {
+    const who = document.getElementById('mWith').value.trim().split(' ')[0];
+    const tasks = boxes.map(b => `${b.checked ? '[x]' : '[ ]'} ${b.closest('li').querySelector('.t').textContent}`).join('\n');
+    const c = pick('cap'), i = pick('impl'), cap = CAP[c], impl = IMPL[i];
+    const extra = hyper.checked ? 4000 : 0;
+    const text =
+`Hi${who ? ' ' + who : ''},
+
+Here is the summary of our 1:1 on ${mDate.value}.
+
+1. CONSENT MODE
+After reviewing OuterBox's and HubSpot's recommendations, the main recommendation is region-specific consent settings: opt-in where legally required, opt-out where permitted, with GA4 and other tracking tags following the applicable consent requirements.
+Next steps:
+- Confirm with AWS Legal or our compliance provider the requirements for each region, the default consent settings, and the cookie banner language.
+- Anticipate changes in reported sessions and establish a new reporting baseline.
+- Perficient is waiting for the legal confirmation before its final recommendation, but will share its perspective this week.
+Plan: https://mromeroaws.github.io/consent-mode/consent%20mode%20plan
+
+2. COVEO SEARCH AGENT - PRICING AND NEXT STEPS
+
+Enterprise + CRGA at 200,000 GQPM
+- Generative answering fee: $90,807 per year
+- Total annual license: $125,655 (includes the existing $34,848 Coveo for Websites subscription)
+- Capacity: 200,000 generative queries per month (2.4M/yr), about $0.038 per generative query
+- Term: co-termed to February 14, 2029
+
+Coveo fee options as quoted (total annual fees):
+- Current, no generative answering: $34,848
+- 100,000 generative queries per month: $34,848 + $70,048 = $104,896
+- 200,000 generative queries per month: $34,848 + $90,807 = $125,655
+The generative fee is incremental; the $34,848 subscription continues in every scenario until Feb 14, 2029, so only the CRGA figure is new money.
+
+Doubling capacity costs $20,759 more per year (+29.6%) - a better unit rate, but $62,277 in additional commitment across three years for volume we have no baseline to justify. Full coverage at 200,000 GQPM would only be consumed if generative answering were extended to all thirteen interfaces, which is explicitly out of scope in this phase. We currently run 213K QPM on the website.
+
+Currently selected: Option ${OPTION[c+'|'+i]} - ${c},000 GQPM with ${impl.label}${extra ? ' plus the third hypercare week' : ''}
+- Annual license: ${usd(cap.license)}
+- Implementation (one time): ${usd(impl.cost + extra)}
+- First-year total: ${usd(cap.license + impl.cost + extra)}
+- Three-year license: ${usd(cap.yr3)}
+
+What Enterprise adds over Pro: query pipelines 10 -> 100; ML models 10 -> 50; ML data period 3 -> 6 months; reports 10 -> 100; Content Recommendations and Smart Snippets included; CRGA / Passage Retrieval API available for purchase; content connectors 3 -> unlimited. The unlimited-connector entitlement is a material secondary benefit if we later index beyond the current Sitecore and web/sitemap footprint.
+
+Technical considerations:
+- Enterprise is mandatory, not optional. There is no path to generative answering on Pro; the edition upgrade and the CRGA add-on are a single commercial decision.
+- Terminology must be reconciled. Perficient uses "Search Agent," "Conversational Search" and "generated answers" interchangeably; the Coveo quote is specifically for Relevance Generative Answering. Scope cannot be locked until both parties agree which product is being wired up.
+- Platform configuration is unowned. Perficient excludes all Coveo platform work; Coveo's Customer-Led package reviews and guides it but does not perform it. No party is contractually responsible for configuring the generative model today.
+- The Codes & Standards PDF corpus carries answer-quality risk. Clause numbering, tables and figure references fragment across chunk boundaries, and a misattributed clause is a liability concern. Chunk relevancy thresholds and the Chunk Inspector belong in design, not post-launch tuning.
+- Indexable-item headroom needs verification against the 200,000 entitlement before committing.
+- Answer quality does not self-certify. A golden-question set of 50-100 queries with expected sources should be built during Discovery and used as the UAT go/no-go gate. Neither proposal assigns ownership.
+
+To correct before award:
+- Perficient states that generative licensing is "already implemented and owned by AWS" and that "no licensing procurement is required." Our signed Order is Pro-edition with no generative entitlement. The Coveo purchase must be executed first.
+- Coveo's Delivery Assurance slide says its Expert Services team will "provide guidance to Deloitte." Our partner is Perficient; this should be corrected before the order is executed.
+
+3. ALTERNATIVE: SITECOREAI WITH SITECORE SEARCH IN 2028
+If we migrate to SitecoreAI in 2028 with Sitecore Search and do not proceed with Coveo generative answering, the spend avoided is the incremental generative license plus the one-time front-end implementation. The existing $34,848 Coveo for Websites subscription continues either way until the term ends on February 14, 2029.
+
+SitecoreAI in 2028: $984,000 total - $500,000 license, $484,000 implementation.
+
+Measured against Option ${OPTION[c+'|'+i]}:
+- Avoided in year one: ${usd(cap.fee + impl.cost + extra)} (generative license plus implementation)
+- Avoided each year after: ${usd(cap.fee)}
+- Avoided in total through Feb 14, 2029: ${usd(cap.fee * termYears() + impl.cost + extra)}
+- Net additional commitment for SitecoreAI: ${usd(984000 - (cap.fee * termYears() + impl.cost + extra))}
+
+This is a reallocation, not a saving. The Coveo spend avoided through February 2029 is roughly a quarter of the SitecoreAI commitment, and SitecoreAI buys a platform migration rather than generative answering alone.
+
+What the deferral costs us:
+- Thirteen interfaces stay on Hive until 2028. The Perficient front-end work was also what moved us off the deprecated JS Search Framework.
+- Sitecore Search has not reached generative-answer parity with Coveo; our own licensing review lists this as an open watch item.
+- The avoided Coveo spend is spread across 2027 and 2028; the $984,000 lands in 2028 as a single commitment.
+- Dropping Coveo after February 2029 also removes the $34,848 base subscription, but only if Sitecore Search absorbs the current indexing and component footprint.
+
+To reconcile: the licensing review prices Coveo Gen AI at about $99,360/yr plus $75,875 implementation. Today's Coveo proposal prices it at $90,807/yr (total license $125,655) with implementation of $67,224 or $78,224. These are different quote versions and the gap must be resolved before the figures are presented together.
+Licensing review: https://claude.ai/chat/0363d92c-6263-4a2f-beda-80359c3e1a25?artifact=dea1c612-99af-4528-94f2-771d3d2b76b2
+
+NEXT STEPS
+${tasks}
+
+Next 1:1: ${mNext.value}
+
+Thanks!`;
+    try { await navigator.clipboard.writeText(text); toast('Summary copied. Paste it into your email.'); }
+    catch(e){ toast('Copy is blocked here. Use Print or save PDF instead.'); }
+  };
+</script>
+</body>
+</html>
