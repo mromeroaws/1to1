@@ -76,6 +76,11 @@
   .callout{border-left:4px solid var(--orange);background:var(--orange-soft);padding:10px 14px;border-radius:0 4px 4px 0;margin:12px 0}
   .flag{border-left:4px solid var(--alert);background:#FBECE8;padding:10px 14px;border-radius:0 4px 4px 0;margin:12px 0}
   .flag b{color:var(--alert)}
+  .ph2{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.03em;color:#00507F;
+    background:var(--blue-soft);border:1px solid #BBD2E8;border-radius:3px;padding:1px 6px;margin-left:6px;vertical-align:1px}
+  .cta{display:inline-flex;gap:10px;align-items:center;margin:16px 0 4px;padding:12px 18px;background:var(--orange);
+    color:var(--squid);font-weight:700;text-decoration:none;border-radius:4px}
+  .cta:hover{background:#D96A0B;color:var(--white)}
 
   .links{list-style:none;padding:0;margin:14px 0 4px;display:grid;gap:8px}
   .links a{display:flex;gap:10px;align-items:center;padding:10px 14px;background:var(--grey-bg);
@@ -311,6 +316,48 @@
     <summary><span class="num">4</span><h2>New infrastructure — governance and reporting</h2><span class="tag tag-med">In review</span><span class="chev" aria-hidden="true"></span></summary>
     <div class="body">
       <p>We are reviewing the plan and the governance for the new infrastructure, built on Microsoft Fabric with a data lake behind it so we can build reports from a single source. Both the governance model and the technical design are under review.</p>
+
+      <div class="figures">
+        <div class="fig"><b>Jan 29, 2027</b><span>Phase 1 due</span></div>
+        <div class="fig"><b>10</b><span>Sources in production</span></div>
+        <div class="fig"><b>4+</b><span>New sources in phase 2</span></div>
+      </div>
+
+      <h3>Scope</h3>
+      <p>Phase 1, due January 29, 2027, covers the 10 current sources, the Fabric platform and marketing's dashboards. Items marked phase 2 follow from February.</p>
+
+      <h3>Sources</h3>
+      <p>Ten in production: Google Analytics 4, Google Search Console, Google Ads, Microsoft Advertising, Meta, LinkedIn, YouTube, Reddit Ads, Spotify Ads and HubSpot. Each connects directly to Fabric by API or a native connector, and BigQuery history is copied once.</p>
+      <p>New sources<span class="ph2">Phase 2</span>: Hotjar, Semrush, Coveo and Sitecore, plus any others on marketing's final list.</p>
+
+      <h3>Data platform</h3>
+      <ul>
+        <li>Fabric workspaces for dev, test and production, with Git integration and deployment pipelines.</li>
+        <li>Lakehouse medallion layers: bronze for raw API responses, silver for cleaned and conformed data, gold for reporting marts, all feeding one semantic model.</li>
+        <li>Daily grain for paid media, campaigns and web sessions; the existing monthly marts are kept.</li>
+        <li>Campaign registry, channel rules, drift checks and report audit ported from the current pipeline.</li>
+        <li>Join to Dynamics 365 data already in Fabric, so campaigns link to contacts, memberships and orders.<span class="ph2">Phase 2</span></li>
+        <li>Run log, alerting and data quality checks in Fabric.</li>
+      </ul>
+
+      <h3>Reporting and analytics</h3>
+      <ul>
+        <li>One governed semantic model with shared KPI definitions.<span class="ph2">Phase 2</span></li>
+        <li>Existing HTML dashboards repointed from BigQuery to Fabric, with dashboard building moved from Claude Code to Copilot.</li>
+        <li>Power BI monthly dashboard and campaign template, only if marketing chooses Power BI.<span class="ph2">Optional, phase 2</span></li>
+        <li>Fabric data agents in Copilot for natural-language questions, with tested and validated queries.<span class="ph2">Phase 2</span></li>
+      </ul>
+
+      <h3>Out of scope</h3>
+      <ul>
+        <li>Changes to Dynamics 365 or the Sitecore website.</li>
+        <li>Website alert automations, such as broken-link alerts, to be scoped separately.</li>
+        <li>Rebuilding the existing HTML dashboards in Power BI, unless marketing asks for it.</li>
+        <li>Fabric licensing and capacity costs.</li>
+      </ul>
+
+      <a class="cta" href="https://weld-my.sharepoint.com/shared?listurl=https%3A%2F%2Fweld%2Dmy%2Esharepoint%2Ecom%2Fpersonal%2Fp%5Fklevantalku%5Faws%5Forg%2FDocuments&amp;id=%2Fpersonal%2Fp%5Fklevantalku%5Faws%5Forg%2FDocuments%2FAttachments%2FMarketing%20Data%20Future%20State%20Proposal%5F%20November%2025%2Epdf&amp;parent=%2Fpersonal%2Fp%5Fklevantalku%5Faws%5Forg%2FDocuments%2FAttachments&amp;ct=1796071343944&amp;or=MON%2DNT%2DMail&amp;cid=aab2a5d6%2D19e1%2D72cd%2Dc279%2Dd383a986c5c5&amp;shareLink=1%2C1&amp;ga=1" target="_blank" rel="noopener">View the full proposal — AWS Marketing Data: Future State</a>
+      <p class="note">Marketing Data Future State Proposal, November 25. Opens in SharePoint; viewers need access to the file.</p>
     </div>
   </details>
 
@@ -342,6 +389,8 @@
         <li><input type="checkbox" id="j1"><label for="j1"><span class="t">Get confirmation for JT's in-person session in Miami next week and circulate the agenda</span></label><span class="owner">Me</span></li>
         <li><input type="checkbox" id="a1"><label for="a1"><span class="t">Decide whether to request the Sitecore Performance Optimization Assessment and Roadmap</span></label><span class="owner">VP</span></li>
         <li><input type="checkbox" id="g1"><label for="g1"><span class="t">Complete the governance and technical review of the Fabric data lake plan</span></label><span class="owner">Me</span></li>
+        <li><input type="checkbox" id="g2"><label for="g2"><span class="t">Confirm marketing's final source list before phase 2 scoping</span></label><span class="owner">Me</span></li>
+        <li><input type="checkbox" id="g3"><label for="g3"><span class="t">Decide whether marketing wants Power BI, since the phase 2 dashboards depend on it</span></label><span class="owner">VP</span></li>
         <li><input type="checkbox" id="m1"><label for="m1"><span class="t">Close the performance-metrics question on the MAC deck before Thursday's meeting</span></label><span class="owner">Me</span></li>
       </ul>
     </div>
@@ -482,6 +531,28 @@ Jose and Anthony now have access to Sitecore 360.
 
 4. NEW INFRASTRUCTURE - GOVERNANCE AND REPORTING
 We are reviewing the plan and the governance for the new infrastructure, built on Microsoft Fabric with a data lake behind it so we can build reports from a single source. Both the governance model and the technical design are under review.
+
+Scope: Phase 1, due January 29, 2027, covers the 10 current sources, the Fabric platform and marketing's dashboards. Items marked phase 2 follow from February.
+
+Sources (10 in production): Google Analytics 4, Google Search Console, Google Ads, Microsoft Advertising, Meta, LinkedIn, YouTube, Reddit Ads, Spotify Ads and HubSpot. Each connects directly to Fabric by API or a native connector; BigQuery history is copied once. New sources (phase 2): Hotjar, Semrush, Coveo and Sitecore, plus any others on marketing's final list.
+
+Data platform:
+- Fabric workspaces for dev, test and production, with Git integration and deployment pipelines.
+- Lakehouse medallion layers: bronze (raw API responses), silver (cleaned and conformed), gold (reporting marts), feeding one semantic model.
+- Daily grain for paid media, campaigns and web sessions; existing monthly marts kept.
+- Campaign registry, channel rules, drift checks and report audit ported from the current pipeline.
+- Join to Dynamics 365 data already in Fabric, so campaigns link to contacts, memberships and orders (phase 2).
+- Run log, alerting and data quality checks in Fabric.
+
+Reporting and analytics:
+- One governed semantic model with shared KPI definitions (phase 2).
+- Existing HTML dashboards repointed from BigQuery to Fabric, with dashboard building moved from Claude Code to Copilot.
+- Power BI monthly dashboard and campaign template only if marketing chooses Power BI (optional, phase 2).
+- Fabric data agents in Copilot for natural-language questions, with tested and validated queries (phase 2).
+
+Out of scope: changes to Dynamics 365 or the Sitecore website; website alert automations such as broken-link alerts (to be scoped separately); rebuilding the existing HTML dashboards in Power BI unless marketing asks for it; Fabric licensing and capacity costs.
+
+Full proposal (AWS Marketing Data: Future State, November 25): https://weld-my.sharepoint.com/shared?listurl=https%3A%2F%2Fweld%2Dmy%2Esharepoint%2Ecom%2Fpersonal%2Fp%5Fklevantalku%5Faws%5Forg%2FDocuments&id=%2Fpersonal%2Fp%5Fklevantalku%5Faws%5Forg%2FDocuments%2FAttachments%2FMarketing%20Data%20Future%20State%20Proposal%5F%20November%2025%2Epdf&parent=%2Fpersonal%2Fp%5Fklevantalku%5Faws%5Forg%2FDocuments%2FAttachments&ct=1796071343944&or=MON%2DNT%2DMail&cid=aab2a5d6%2D19e1%2D72cd%2Dc279%2Dd383a986c5c5&shareLink=1%2C1&ga=1
 
 5. MAC MEETING
 The MAC meeting slide deck has been updated. One open question remains on the performance metrics. The meeting is this Thursday, December 3, to review the marketing process.
