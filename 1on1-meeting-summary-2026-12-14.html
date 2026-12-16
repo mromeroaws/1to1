@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1:1 Meeting Summary — December 14, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --squid:#003767; --squid-2:#001527; --blue:#0A5FA8; --blue-soft:#E8F0F8;
+    --orange:#F58220; --orange-soft:#FEF0E4; --grey:#5B6770; --grey-line:#D9DEE3;
+    --grey-bg:#F3F5F7; --white:#FFFFFF; --ink:#0F1E2E; --ok:#1D8102; --ok-soft:#E4F2E0; --alert:#C0290B;
+    box-sizing:border-box;
+    padding-top:env(safe-area-inset-top,0px);
+    padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  *,*::before,*::after{box-sizing:inherit}
+  body{margin:0;background:var(--grey-bg);color:var(--ink);
+    font-family:"Figtree","Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.55}
+  a{color:var(--blue)}
+  button,input{font:inherit}
+  :focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+
+  header{background:var(--squid);color:var(--white);padding:40px 24px 0}
+  .wrap{max-width:960px;margin:0 auto}
+  .meta{display:flex;flex-wrap:wrap;gap:12px 28px;color:#B7C6D6;font-size:.9rem;margin-bottom:10px}
+  .meta input{background:transparent;border:0;border-bottom:1px dashed #5E7FA3;color:var(--white);padding:2px 0;width:170px}
+  .meta .role{color:var(--white);font-weight:600}
+  h1{font-size:clamp(1.9rem,4.5vw,2.8rem);line-height:1.1;margin:0 0 6px;font-weight:800;letter-spacing:-.01em}
+  .swoosh{display:block;width:220px;height:22px;margin:0 0 22px}
+  .lede{max-width:62ch;color:#DCE5EE;margin:0 0 28px}
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;padding-bottom:22px}
+  .btn{border:0;border-radius:4px;padding:10px 16px;font-weight:700;cursor:pointer}
+  .btn-primary{background:var(--orange);color:var(--squid)}
+  .btn-primary:hover{background:#D96A0B;color:var(--white)}
+  .btn-ghost{background:transparent;color:var(--white);box-shadow:inset 0 0 0 1px #5E7FA3}
+  .btn-ghost:hover{box-shadow:inset 0 0 0 1px var(--white)}
+
+  .decisions{background:var(--squid-2);color:var(--white);padding:18px 24px}
+  .decisions h2{font-size:1rem;margin:0 0 10px;color:var(--orange)}
+  .decisions ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .decisions li{border-left:3px solid var(--orange);padding:2px 0 2px 12px;font-size:.95rem}
+
+  main{padding:28px 24px 60px}
+  details{background:var(--white);border:1px solid var(--grey-line);border-radius:6px;margin-bottom:14px}
+  details[open]{border-color:#AAB7B8}
+  summary{list-style:none;cursor:pointer;padding:18px 20px;display:flex;align-items:center;gap:14px}
+  summary::-webkit-details-marker{display:none}
+  summary h2{font-size:1.2rem;margin:0;flex:1}
+  .num{width:26px;height:26px;border-radius:50%;background:var(--blue-soft);color:var(--squid);
+    font-size:.82rem;font-weight:700;display:grid;place-items:center;flex:none}
+  .tag{font-size:.78rem;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+  .tag-high{background:var(--orange-soft);color:#8A4B00}
+  .tag-med{background:var(--blue-soft);color:#00507F}
+  .tag-done{background:var(--ok-soft);color:#14600A}
+  .tag-info{background:var(--grey-bg);color:var(--grey)}
+  .chev{width:12px;height:12px;border-right:2px solid var(--grey);border-bottom:2px solid var(--grey);transform:rotate(45deg);transition:transform .2s}
+  details[open] .chev{transform:rotate(225deg)}
+  .body{padding:0 20px 22px;max-width:78ch}
+  .body p{margin:.4em 0 .9em}
+  .body ul{margin:.3em 0 1em;padding-left:1.2em}
+  .body li{margin-bottom:.35em}
+  h3{font-size:1rem;margin:1.4em 0 .3em;color:var(--squid)}
+  .goal{border-left:4px solid var(--blue);background:var(--blue-soft);padding:10px 14px;border-radius:0 4px 4px 0;margin:12px 0}
+  .goal b{color:var(--squid)}
+  .callout{border-left:4px solid var(--orange);background:var(--orange-soft);padding:10px 14px;border-radius:0 4px 4px 0;margin:12px 0}
+
+  .links{list-style:none;padding:0;margin:14px 0 4px;display:grid;gap:8px}
+  .links a{display:flex;gap:10px;align-items:center;padding:10px 14px;background:var(--grey-bg);
+    border-radius:4px;text-decoration:none;color:var(--squid);font-weight:600;border-left:3px solid var(--orange)}
+  .links a:hover{background:var(--blue-soft)}
+  .links .kind{font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--white);
+    background:var(--squid);padding:3px 7px;border-radius:3px;flex:none}
+
+  /* before / after */
+  .ba{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--grey-line);
+    border:1px solid var(--grey-line);border-radius:4px;overflow:hidden;margin:10px 0 14px}
+  .ba > div{background:var(--white);padding:13px 15px}
+  .ba h4{margin:0 0 8px;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--grey)}
+  .ba.now h4{color:var(--ok)}
+  .ba ul{margin:0;padding-left:1.1em;font-size:.93rem}
+  .ba .was{background:var(--grey-bg);color:var(--grey)}
+  .figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--grey-line);
+    border:1px solid var(--grey-line);border-radius:4px;overflow:hidden;margin:6px 0 16px}
+  .fig{background:var(--white);padding:12px 14px}
+  .fig b{display:block;font-size:1.3rem;color:var(--squid)}
+  .fig.good b{color:var(--ok)}
+  .fig span{font-size:.85rem;color:var(--grey)}
+  .quote{border-left:4px solid var(--squid);background:var(--grey-bg);padding:12px 16px;margin:10px 0;
+    border-radius:0 4px 4px 0;font-size:1.05rem;color:var(--squid);font-weight:600}
+
+  .progress{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+  .bar{flex:1;height:10px;background:var(--grey-bg);border-radius:5px;position:relative;overflow:hidden}
+  .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--ok);border-radius:5px;transition:width .2s}
+  .tasks{list-style:none;margin:0;padding:0}
+  .tasks li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--grey-bg)}
+  .tasks input{margin-top:5px;width:18px;height:18px;accent-color:var(--blue);flex:none}
+  .tasks .owner{margin-left:auto;font-size:.82rem;color:var(--grey);white-space:nowrap;padding-left:10px}
+  .tasks li.done span.t{color:var(--grey);text-decoration:line-through}
+
+  /* edit mode */
+  body.editing [data-ed]{outline:1px dashed #9FB7CE;outline-offset:3px;border-radius:2px}
+  body.editing [data-ed]:hover{outline-color:var(--orange)}
+  body.editing [data-ed]:focus{outline:2px solid var(--orange);outline-offset:3px;background:#FFFDF8}
+  body.editing header [data-ed]{outline-color:#5E7FA3}
+  body.editing header [data-ed]:focus{background:rgba(255,255,255,.08)}
+  body.editing .decisions [data-ed]:focus{background:rgba(255,255,255,.08)}
+  body.editing summary{cursor:default}
+  .editbar{display:none;gap:10px;align-items:center;flex-wrap:wrap;background:var(--orange-soft);
+    border-bottom:1px solid #E8C9A8;padding:10px 24px;font-size:.9rem;color:#8A4B00}
+  body.editing .editbar{display:flex}
+  .editbar b{font-weight:700}
+  .editbar button{border:1px solid #C8894A;background:var(--white);color:#8A4B00;border-radius:4px;
+    padding:5px 11px;font-weight:600;cursor:pointer;font-size:.85rem}
+  .editbar button:hover{background:#FFF}
+  .editbar .saved{margin-left:auto;color:#6B4A1F}
+  footer{text-align:center;color:var(--grey);font-size:.85rem;padding:0 24px 30px}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--squid);
+    color:var(--white);padding:10px 18px;border-radius:4px;opacity:0;transition:.25s;pointer-events:none}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  @media (max-width:600px){.tasks .owner{display:none}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  @media print{
+    .toolbar,.toast,.editbar{display:none!important}
+    [data-ed]{outline:none!important;background:none!important}
+    body{background:var(--white)}
+    details{break-inside:avoid}
+    details:not([open]) .body{display:block}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="meta">
+      <span>Date: <input id="mDate" type="text" value="December 14, 2026" aria-label="Meeting date"></span>
+      <span>With: <input id="mWith" type="text" value="Cassie Burrell" aria-label="Meeting with"> <span class="role">VP, Marketing, Communications &amp; Strategy</span></span>
+      <span>Next 1:1: <input id="mNext" type="text" value="December 21, 2026" aria-label="Next meeting"></span>
+    </div>
+    <h1>1:1 Meeting Summary</h1>
+    <svg class="swoosh" viewBox="0 0 220 22" aria-hidden="true"><rect x="0" y="8" width="96" height="6" rx="3" fill="#F58220"/></svg>
+    <p class="lede">The ZoomInfo invoice, homepage persona design v3 for review, the Sitecore Personalize goal, the Coveo upgrade decision, the Hotjar exit-intent change, search bar navigation in UAT, and the 2027 initiatives timeline.</p>
+    <div class="toolbar">
+      <button class="btn btn-primary" id="copyBtn">Copy as email</button>
+      <button class="btn btn-ghost" id="editBtn">Edit text</button>
+      <button class="btn btn-ghost" id="toggleAll">Expand all</button>
+      <button class="btn btn-ghost" onclick="window.print()">Print or save PDF</button>
+    </div>
+  </div>
+</header>
+
+<div class="editbar" role="region" aria-label="Editing controls">
+  <b>Editing.</b> Click any text to change it. Changes stay in this browser.
+  <button type="button" id="doneBtn">Done editing</button>
+  <button type="button" id="resetBtn">Restore original</button>
+  <span class="saved" id="savedAt"></span>
+</div>
+
+<section class="decisions" aria-labelledby="decH">
+  <div class="wrap">
+    <h2 id="decH">Decisions needed from you</h2>
+    <ul>
+      <li>Confirm the best approach and implementation plan for the Coveo upgrade</li>
+      <li>Review homepage persona design v3 and the logic behind it</li>
+      <li>Review the 2027 initiatives timeline by quarter and confirm the CWI page audit</li>
+    </ul>
+  </div>
+</section>
+
+<main class="wrap">
+
+  <details open>
+    <summary><span class="num">1</span><h2>ZoomInfo invoice, 2026–2027</h2><span class="tag tag-done">Sent</span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="body">
+      <p>The ZoomInfo invoice for 2026–2027 has been sent to you by email.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary><span class="num">2</span><h2>Homepage personalized experience</h2><span class="tag tag-high">For review</span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="body">
+      <p>Version 3 of the homepage persona design is ready for review, along with the logic behind it — how a visitor is matched to a persona and what changes on the page as a result.</p>
+      <ul class="links">
+        <li><a href="https://mromeroaws.github.io/perficient-personalize-project/Homepage%20Persona%20Prototype" target="_blank" rel="noopener"><span class="kind">Prototype</span>Homepage Persona Design v3</a></li>
+      </ul>
+    </div>
+  </details>
+
+  <details open>
+    <summary><span class="num">3</span><h2>Goal — leverage Sitecore products: Sitecore Personalize</h2><span class="tag tag-done">Sent</span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="body">
+      <p>The goal for leveraging Sitecore products, focused on Sitecore Personalize, has been sent.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary><span class="num">4</span><h2>Coveo upgrade options</h2><span class="tag tag-high">Decision</span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="body">
+      <p>We need to confirm the best approach and the implementation plan before anything moves forward.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary><span class="num">5</span><h2>Hotjar exit-intent survey update</h2><span class="tag tag-med">Updated</span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="body">
+      <p>The Hotjar survey has been updated so it no longer displays automatically as a pop-up, but as a bubble instead, making it less intrusive during the user experience.</p>
+
+      <div class="ba now">
+        <div class="was">
+          <h4>Before</h4>
+          <ul>
+            <li>Automatic pop-up over the page</li>
+            <li>Could reappear for the same user</li>
+            <li>Generic survey prompt</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Now</h4>
+          <ul>
+            <li>Bubble rather than a pop-up</li>
+            <li>Appears once per user until they submit feedback</li>
+            <li>Message focused on incomplete purchases</li>
+          </ul>
+        </div>
+      </div>
+
+      <p>It will only appear once per user until they submit feedback. Once they leave a comment it will no longer appear to them, which avoids repetitive feedback requests.</p>
+      <p>We also updated the messaging:</p>
+      <p class="quote">"We noticed you haven't completed your purchase"</p>
+      <p>The aim is to better understand whether users are experiencing any issues during the purchase process.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary><span class="num">6</span><h2>Navigation optimization — search bar</h2><span class="tag tag-med">In progress</span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="body">
+      <p>Work on the search bar in the navigation is in progress and can be seen on the UAT environment.</p>
+      <ul class="links">
+        <li><a href="https://uatsitecore.aws.org/" target="_blank" rel="noopener"><span class="kind">UAT</span>Preview the search bar on UAT</a></li>
+      </ul>
+    </div>
+  </details>
+
+  <details open>
+    <summary><span class="num">7</span><h2>Review — 2027 initiatives timeline by quarter</h2><span class="tag tag-high">For review</span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="body">
+      <p>Worth walking through the 2027 initiatives laid out by quarter, so we agree on sequence and ownership before the year starts.</p>
+
+      <h3>Sessions</h3>
+      <div class="figures">
+        <div class="fig good"><b>13+ weeks</b><span>Sessions target met, consecutively</span></div>
+        <div class="fig"><b>Not counted</b><span>Consent Mode impact on reported sessions</span></div>
+      </div>
+      <p>We have hit the sessions target for more than 13 weeks running, and that is before accounting for the Consent Mode implementation, which lowered what GA4 reports. The underlying performance is therefore better than the reported figure suggests.</p>
+
+      <h3>CWI page audit</h3>
+      <p>The audit is an opportunity to design the new certification pages following a similar structure, and to update the CWI page for 2027 so the whole certification set is consistent.</p>
+    </div>
+  </details>
+
+  <details open>
+    <summary><h2>Next steps</h2><span class="tag tag-info" id="taskCount"></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="body">
+      <div class="progress"><div class="bar"><i id="taskBar"></i></div></div>
+      <ul class="tasks" id="tasks">
+        <li><input type="checkbox" id="n1"><label for="n1"><span class="t">Confirm the ZoomInfo 2026–2027 invoice was received and approved</span></label><span class="owner">Cassie</span></li>
+        <li><input type="checkbox" id="n2"><label for="n2"><span class="t">Review homepage persona design v3 and the matching logic, and send feedback</span></label><span class="owner">Cassie</span></li>
+        <li><input type="checkbox" id="n3"><label for="n3"><span class="t">Confirm the Coveo upgrade approach and the implementation plan</span></label><span class="owner">Me + VP</span></li>
+        <li><input type="checkbox" id="n4"><label for="n4"><span class="t">Watch Hotjar response volume and comments on the new exit-intent bubble</span></label><span class="owner">Me</span></li>
+        <li><input type="checkbox" id="n5"><label for="n5"><span class="t">Review the search bar on UAT and collect feedback before release</span></label><span class="owner">Me</span></li>
+        <li><input type="checkbox" id="n6"><label for="n6"><span class="t">Walk through the 2027 initiatives timeline by quarter and agree the sequence</span></label><span class="owner">Me + VP</span></li>
+        <li><input type="checkbox" id="n7"><label for="n7"><span class="t">Run the CWI page audit and use it as the template for the new certification pages</span></label><span class="owner">Me</span></li>
+        <li><input type="checkbox" id="n8"><label for="n8"><span class="t">Restate the sessions result with the Consent Mode effect quantified, so the number is defensible</span></label><span class="owner">Me</span></li>
+      </ul>
+    </div>
+  </details>
+
+</main>
+
+<footer>Prepared for our 1:1. Reply with any corrections before our next session.</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+  const $ = sel => document.querySelector(sel);
+  const $$ = sel => [...document.querySelectorAll(sel)];
+  function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2200); }
+
+  /* ---------- editable regions ---------- */
+  const KEY = 'aws-1on1-2026-12-14';
+  const EDITABLE = ['.lede', '.decisions li', 'summary h2', '.body', '.tasks .t'];
+  const regions = $$(EDITABLE.join(','));
+  const originals = regions.map(el => el.innerHTML);
+  regions.forEach((el, i) => el.setAttribute('data-ed', i));
+
+  function load(){
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (!raw) return null;
+      const data = JSON.parse(raw);
+      regions.forEach((el, i) => { if (typeof data.html?.[i] === 'string') el.innerHTML = data.html[i]; });
+      return data.at || null;
+    } catch(e){ return null; }
+  }
+  let saveTimer = null, lastSaved = load();
+  showSaved();
+
+  function showSaved(){
+    $('#savedAt').textContent = lastSaved ? 'Last saved ' + new Date(lastSaved).toLocaleString() : 'Not saved yet';
+  }
+  function save(){
+    try {
+      const html = regions.map(el => el.innerHTML);
+      lastSaved = Date.now();
+      localStorage.setItem(KEY, JSON.stringify({ html, at: lastSaved }));
+    } catch(e){ lastSaved = null; }
+    showSaved();
+  }
+  function queueSave(){ clearTimeout(saveTimer); saveTimer = setTimeout(save, 600); }
+
+  let editing = false;
+  function setEditing(on){
+    editing = on;
+    document.body.classList.toggle('editing', on);
+    regions.forEach(el => el.setAttribute('contenteditable', on ? 'true' : 'false'));
+    $('#editBtn').textContent = on ? 'Stop editing' : 'Edit text';
+    if (on){ $$('details').forEach(d => d.open = true); $('#toggleAll').textContent = 'Collapse all'; }
+  }
+  setEditing(false);
+
+  $('#editBtn').onclick = () => setEditing(!editing);
+  $('#doneBtn').onclick = () => { save(); setEditing(false); toast('Changes saved in this browser.'); };
+  $('#resetBtn').onclick = () => {
+    regions.forEach((el, i) => el.innerHTML = originals[i]);
+    try { localStorage.removeItem(KEY); } catch(e){}
+    lastSaved = null; showSaved(); progress();
+    toast('Original text restored.');
+  };
+
+  document.addEventListener('input', e => { if (editing && e.target.closest('[data-ed]')) queueSave(); });
+  // while editing, clicking a heading or a task label must not toggle the section or the checkbox
+  document.addEventListener('click', e => {
+    if (!editing) return;
+    if (e.target.closest('summary [data-ed], .tasks .t')){ e.preventDefault(); e.stopPropagation(); }
+  }, true);
+
+  /* ---------- next 1:1 follows the Monday after the meeting date ---------- */
+  const mDate = $('#mDate'), mNext = $('#mNext');
+  mDate.addEventListener('change', () => {
+    const d = new Date(mDate.value);
+    if (isNaN(d)) return;
+    d.setDate(d.getDate() + (((8 - d.getDay()) % 7) || 7));
+    mNext.value = d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+  });
+
+  /* ---------- next steps progress ---------- */
+  const boxes = $$('#tasks input');
+  function progress(){
+    const done = boxes.filter(b => b.checked).length;
+    boxes.forEach(b => b.closest('li').classList.toggle('done', b.checked));
+    $('#taskCount').textContent = `${done} of ${boxes.length} done`;
+    $('#taskBar').style.width = (done/boxes.length*100) + '%';
+  }
+  boxes.forEach(b => b.addEventListener('change', progress)); progress();
+
+  /* ---------- expand / collapse all ---------- */
+  const toggle = $('#toggleAll');
+  toggle.onclick = () => {
+    const all = $$('details');
+    const open = all.some(d => !d.open);
+    all.forEach(d => d.open = open);
+    toggle.textContent = open ? 'Collapse all' : 'Expand all';
+  };
+
+  /* ---------- copy as email, built from what is on the page ---------- */
+  const txt = el => el.textContent.replace(/\s+/g,' ').trim();
+  function linkLine(a){
+    const c = a.cloneNode(true);
+    c.querySelectorAll('.kind').forEach(k => k.remove());
+    return `${txt(c)}: ${a.href}`;
+  }
+  function bodyLines(body){
+    const out = [];
+    [...body.children].forEach(el => {
+      const tag = el.tagName;
+      if (tag === 'H3'){ out.push('', txt(el) + ':'); }
+      else if (el.classList.contains('links')){ [...el.querySelectorAll('a')].forEach(a => out.push(linkLine(a))); }
+      else if (el.classList.contains('figures')){ [...el.querySelectorAll('.fig')].forEach(f => out.push(`- ${txt(f.querySelector('span'))}: ${txt(f.querySelector('b'))}`)); }
+      else if (el.classList.contains('ba')){ [...el.children].forEach(col => { out.push(txt(col.querySelector('h4')) + ':'); [...col.querySelectorAll('li')].forEach(li => out.push('  - ' + txt(li))); }); }
+      else if (tag === 'UL' || tag === 'OL'){ [...el.children].forEach(li => out.push('- ' + txt(li))); }
+      else if (el.classList.contains('quote')){ out.push(`"${txt(el).replace(/^"|"$/g,'')}"`); }
+      else if (tag === 'P' || tag === 'DIV'){ const t = txt(el); if (t) out.push(t); }
+      if (tag !== 'H3' && out[out.length-1] !== '') out.push('');
+    });
+    return out.join('\n').replace(/\n{3,}/g,'\n\n').trim();
+  }
+  $('#copyBtn').onclick = async () => {
+    const who = $('#mWith').value.trim().split(' ')[0];
+    const parts = [`Hi${who ? ' ' + who : ''},`, '', `Here is the summary of our 1:1 on ${mDate.value}.`, ''];
+    $$('main > details').forEach(d => {
+      const num = d.querySelector('.num');
+      const title = txt(d.querySelector('summary h2'));
+      if (d.querySelector('#tasks')) return;
+      parts.push(`${num ? num.textContent + '. ' : ''}${title.toUpperCase()}`);
+      parts.push(bodyLines(d.querySelector('.body')), '');
+    });
+    parts.push('NEXT STEPS');
+    boxes.forEach(b => parts.push(`${b.checked ? '[x]' : '[ ]'} ${txt(b.closest('li').querySelector('.t'))}`));
+    parts.push('', `Next 1:1: ${mNext.value}`, '', 'Thanks!');
+    const text = parts.join('\n').replace(/\n{3,}/g,'\n\n');
+    try { await navigator.clipboard.writeText(text); toast('Summary copied. Paste it into your email.'); }
+    catch(e){ toast('Copy is blocked here. Use Print or save PDF instead.'); }
+  };
+</script>
+</body>
+</html>
